@@ -1,22 +1,40 @@
 import Link from "next/link";
-interface Navs{
-    slug: string,
-    tittle: string,
-    topicId:string | null,
-    url: string,
-    scrapable: boolean
+interface Nav {
+    slug: string;
+    title: string;
+    topicId: string | null;
+    url: string;
+    scrapable: boolean;
 }
 
-const NavLinks = async() => {
-    const res = await fetch("https://news-api-v2.vercel.app/api/categories")
-    const data = await res.json();
-    const navs : Navs[] = data.data;
-    const filteredNavs = navs.filter(n => n.scrapable)
+const NavLinks = async () => {
+    let navs: Nav[] = [];
+
+    try {
+        const res = await fetch("https://news-api-v2.vercel.app/api/categories", {
+            cache: "no-store",
+        });
+
+        if (!res.ok) {
+            throw new Error(`Categories API returned ${res.status}`);
+        }
+
+        const data = await res.json();
+        navs = Array.isArray(data.data) ? data.data : [];
+    } catch (error) {
+        console.error("Could not load news categories:", error);
+    }
+
+    const filteredNavs = navs.filter((nav) => nav.scrapable);
+
     return (
         <div className="flex gap-5 justify-center mt-5">
-            <Link href={"/"}>Home</Link>
-            {filteredNavs.map((n,index) => <Link key={index} href={n.slug}>{n.tittle}</Link>)}
-
+            <Link href={"/"}>হোম</Link>
+            {filteredNavs.map((nav) => (
+                <Link key={nav.slug} href={nav.url}>
+                    {nav.title}
+                </Link>
+            ))}
         </div>
     );
 };
