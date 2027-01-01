@@ -1,15 +1,14 @@
+import { Suspense } from "react";
 import Image from "next/image";
+import CurrentDate from "./CurrentDate";
 import NavLinks from "./NavLinks";
 
 const Header = () => {
-  const date = new Date().toLocaleDateString("bn-BD", {
-    dateStyle: "full",
-  });
-
   return (
     <header>
-      <div className="flex justify-between">
-        <div className="flex items-center gap-2">
+      <div className="grid grid-cols-3 items-center">
+        <div />
+        <div className="flex items-center justify-center gap-2">
           <Image
             className="w-10 h-10"
             height={50}
@@ -17,18 +16,20 @@ const Header = () => {
             src={"/logo.webp"}
             alt="logo"
           ></Image>
-          <div>
+          <div className="text-center">
             <h2>B&W News</h2>
-            <p>{date}</p>
+            <CurrentDate />
           </div>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex gap-2 justify-self-end">
           <button className="btn">sign in</button>
           <button className="btn bg-red-700 text-white">sign up</button>
         </div>
       </div>
-      <NavLinks />
+      <Suspense fallback={<div className="h-6 mt-5" />}>
+        <NavLinks />
+      </Suspense>
     </header>
   );
 };

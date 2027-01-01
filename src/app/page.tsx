@@ -1,9 +1,12 @@
-
+import { Suspense } from "react";
+import Marquee from "@/components/Marquee";
 
 export default function Home() {
   return (
     <div>
-      ব্রাউজারের বুকমার্কে ফোল্ডার তৈরি করে ওয়েবসাইট সেভ করা অবশ্যই সম্ভব। তবে অনেকগুলো ওয়েবসাইট ব্যবস্থাপনার ক্ষেত্রে সাধারণ ব্রাউজার বুকমার্কের চেয়ে একটি আলাদা বুকমার্ক ম্যানেজমেন্ট ওয়েবসাইট বা টুল বেশি কার্যকর হয়, কারণ:
+      <Suspense fallback={<div className="bg-red-700 h-8" />}>
+        <Marquee />
+      </Suspense>
     </div>
   );
 }

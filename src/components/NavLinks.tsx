@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 interface Nav {
     slug: string;
@@ -8,12 +9,13 @@ interface Nav {
 }
 
 const NavLinks = async () => {
+    "use cache";
+    cacheLife("hours");
+
     let navs: Nav[] = [];
 
     try {
-        const res = await fetch("https://news-api-v2.vercel.app/api/categories", {
-            cache: "no-store",
-        });
+        const res = await fetch("https://news-api-v2.vercel.app/api/categories");
 
         if (!res.ok) {
             throw new Error(`Categories API returned ${res.status}`);
